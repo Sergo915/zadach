@@ -105,9 +105,9 @@ function firstValue(object, keys) {
 
         let key = keys[i];
 
-        if (object[key] != null && object[key] != "") {
+        if (object[key] != null && object[key] !== "") {
             return object[key];
-        }
+        }// popoxvac hatvacy != poxaren !== petq e liner vor hamematutyan jamanak 0 n chhapatasxanecner datark toxin
 
     }
 
