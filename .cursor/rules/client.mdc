@@ -1,0 +1,13 @@
+---
+description: "React client API, session, and receipt board conventions"
+globs: "apps/client/src/**"
+alwaysApply: false
+---
+
+# Client rules
+
+- Send API requests through apps/client/src/lib/api.js, which handles credentials, Bitrix session renewal, and API errors. For admin endpoints, follow apps/client/src/admin/adminApi.js.
+- Do not call Bitrix or Ameria APIs directly from browser components. The backend owns credentials and bank/CRM integration.
+- Load and update receipts through the app API. The receipt board is backed by Bitrix records and a server-side cache; do not fetch the board directly from Ameria.
+- Preserve the existing loading, error, empty, and success states and the board's delta-update behavior when changing UI flows.
+- Keep UI code consistent with the existing React 18, Vite, CSS, and component patterns. Do not add a state manager or UI library without a request.

@@ -1,0 +1,15 @@
+---
+description: "Receipt board, voucher matching, payment schedule, and Smart Match rules"
+alwaysApply: false
+---
+
+# Receipt and matching rules
+
+- The receipt board is built from Bitrix records and a server cache. Preserve the fast delta update and slower full rebuild as separate jobs; the full rebuild refreshes suggestions, schedules, and payment timelines.
+- Preserve Bitrix receipt events, authorization, and the current quick-response/background-work behavior.
+- When a receipt is matched, preserve the existing stage transition, deal/contact links, and payment schedule updates. When a match is undone, reverse the relevant links and recalculate using current business logic.
+- Deal field UF_CRM_1785744431 holds linked receipt IDs. Append a new ID; never overwrite existing IDs.
+- Paid and remaining totals are recalculated during match/unmatch from AMD receipts. Do not revive retired fields or alter precision/currency handling without a verified requirement.
+- Preserve unmatched, matched, and trashed states and the existing trash-store behavior.
+- Keep purpose parsing and matching in matchEngine.js, smartMatch.js, purposePatternsV2.js, and projectMapping.js. Use the shared project mapping; do not duplicate project-name/address rules in the UI.
+- SMART_MATCH_V2 defaults to false. Keep legacy parsing and suggestion order when disabled; do not enable it or change matching thresholds/safeguards without an explicit request and review.

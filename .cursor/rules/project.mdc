@@ -1,0 +1,14 @@
+---
+description: "Core architecture and source-of-truth map for Milon Bitrix24 and Ameriabank integration"
+alwaysApply: true
+---
+
+# Project overview
+
+- This project imports bank transactions from Ameriabank into Bitrix24 and provides Bitrix-authenticated users a React app for viewing and managing the resulting receipts.
+- Ameriabank is the original source of bank transaction data. The scheduler imports missing receipts into Bitrix24. The app reads the receipt board from Bitrix through the server API; do not make the browser call Ameria directly.
+- Bitrix24 is the operational CRM store for receipt stages, deal links, payment schedules, and matching. MySQL stores app-side state such as sessions and sync/import/audit data; it is not the bank transaction source.
+- Stack: Node.js 20+, JavaScript ES modules, Express 4, React 18, Vite, and mysql2/promise. The root npm package has apps/server and apps/client workspaces. Do not introduce TypeScript, an ORM, or a new framework without a request.
+- Server entry point and central error handler: apps/server/src/index.js. HTTP routes: apps/server/src/routes. Business and integration services: apps/server/src/services. Environment parsing: apps/server/src/config/env.js.
+- Browser API calls: apps/client/src/lib/api.js; admin API calls: apps/client/src/admin/adminApi.js. Main UI: apps/client/src/App.jsx; admin UI: apps/client/src/admin/AdminPage.jsx.
+- Before changing Bitrix fields or business behavior, consult docs/bitrix-mapping.md and the relevant implementation. docs/smart-match.md describes Smart Match rollout.

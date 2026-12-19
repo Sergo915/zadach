@@ -1,0 +1,13 @@
+---
+description: "Ameriabank import, scheduler, Bitrix records, and matching data flow"
+alwaysApply: false
+---
+
+# Ameria and Bitrix business flow
+
+- Ameriabank is the original source of bank transactions. apps/server/src/services/ameriaClient.js fetches and normalizes them; apps/server/src/services/syncService.js coordinates manual and scheduled imports.
+- Scheduled and manual sync use the same sync service. Preserve the existing AMERIA_SYNC_* settings, one-active-sync behavior, transaction deduplication, and import path through importBankTransaction in matchEngine.js.
+- Sync creates only missing Bitrix receipt records. The receipt/voucher smart process is entity type 1056, category 35. Payment schedules are entity type 1052, category 33; deals are in category 5.
+- Keep the Ameria account allowlist unchanged unless the user explicitly asks to change it. Preserve the current token refresh, 30-second request timeout, and route-specific retry/log behavior; inspect code before documenting or changing these behaviors.
+- The app reads stored receipt records from Bitrix through the backend. Bitrix is the operational store for stages and links, not the original source of bank transactions.
+- Before changing CRM fields, stages, or relationships, read docs/bitrix-mapping.md and inspect apps/server/src/services/matchEngine.js.

@@ -1,0 +1,12 @@
+---
+description: "Project change review, focused tests, and code-accurate documentation"
+alwaysApply: false
+---
+
+# Change and verification workflow
+
+- Before editing, inspect Git status and the relevant source, tests, and documentation. Leave unrelated or staged user changes untouched.
+- Make the smallest change that satisfies the request and preserve the existing module boundaries and business behavior.
+- For code changes that need tests, add or update focused tests under apps/server/test or apps/client/test. Follow the existing Node test runner and npm workspace scripts; do not claim a check passed unless it was run.
+- For documentation, inspect the implementation first and cite the responsible source file/path. Describe actual status codes, logging, retries, and timeout behavior; do not infer behavior from desired design.
+- Preserve existing validation, logging, error handling, event processing, cache behavior, tests, and user-visible functionality unless the task requires changing them.

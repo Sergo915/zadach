@@ -1,0 +1,14 @@
+---
+description: "Secrets, authentication boundaries, production data, and protected project changes"
+alwaysApply: true
+---
+
+# Security and protected data
+
+- Never read, print, edit, or commit .env values, passwords, API keys, access/refresh tokens, session secrets, webhook URLs, private keys, or certificates. Use .env.example only for variable names and blank/example values.
+- Never expose secrets, session cookies, raw tokens, stack traces, or SQL details in responses, logs, notes, or screenshots.
+- /api/receipts/* and /api/ameria/* require the Bitrix application session. Admin routes check x-admin-token. Preserve these authorization boundaries.
+- Do not change authentication/session handling, live Bitrix records, production MySQL data, database/schema.sql, migrations, indexes, constraints, Ameria account allowlists, or deployment settings unless the user explicitly asks for that exact change.
+- Do not run destructive SQL, reset production data, rewrite Git history, or force-push without explicit authorization.
+- Do not add, remove, or upgrade npm dependencies without explaining why and getting approval.
+- Do not edit generated output, node_modules, coverage, or runtime files under data unless the task specifically targets them.

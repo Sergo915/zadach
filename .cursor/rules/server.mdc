@@ -1,0 +1,15 @@
+---
+description: "Server routing, services, validation, errors, configuration, and persistence conventions"
+globs: "apps/server/src/**"
+alwaysApply: false
+---
+
+# Server rules
+
+- Keep HTTP endpoints, authentication middleware wiring, and request validation in apps/server/src/routes. Keep route handlers small: validate input, call the relevant service, return the result, and pass errors to next(error).
+- Put Bitrix/Ameria API clients, sync orchestration, matching, receipt board/cache, sessions, and persistence logic in the existing apps/server/src/services module responsible for that domain.
+- Parse and validate environment variables through apps/server/src/config/env.js. Do not read or print the real .env file.
+- Preserve the centralized Express error handler and its response shape in apps/server/src/index.js. Do not expose stack traces, credentials, raw tokens, SQL details, or internal secrets.
+- Use the existing Zod validation patterns at route boundaries. Do not accept unvalidated request fields for CRM or bank operations.
+- Keep Bitrix and Ameria calls on the server. Never move credentials or integration calls into React/browser code.
+- Reuse the existing mysql2/promise service for app-side persistence. Do not treat MySQL as a mirror of Bitrix CRM records.
