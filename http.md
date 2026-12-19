@@ -1,1 +1,8 @@
 HTTP harcumner mshakelis karevor e jisht stugel bolor hnaravor sxalnery։ Hajogh harcman depqum ogtagorcum enq 200 status code, isk nor tvyal steghtselu depqum 201։ Ete harcumy sxal tvyalner e parunakum, veradardznum enq 400։ Ete ogtater@ mutq gorcagac che, ogtagorcum enq 401, isk ete mutq e gorcel, bayc chuni anhrajesht iravunqnery, veradardznum enq 403։ Ete pahanjvox tvyal@ goyutyun chuni, ogtagorcum enq 404, isk ete tvyalnery chen ancnum Validation-y, veradardznum enq 422։ Serveri nersum anspaseli sxali depqum ogtagorcum enq 500 status code։ Async/await ogtagorcelis sxalnery mshakum enq try/catch-i mijocov։ Frontend-in petq e ugharkel haskanali sxali haxordagrutyun aranc gaxtni tvyalner kam serveri nerqin manramasneri։ Naev karevor e sxalnery grancel Log-um, vorpeszi karoxananq gtnel ev uxxel dranq։
+
+
+503 nshanakum e, vor tsarayutyunn ays pahin chi karogh mshakel harcumy , ays projektum admin endpoint-nery 503 en veradardznum, erb ADMIN_ACCESS_TOKEN-y kargavorvac che (apps/server/src/routes/admin.js:13-16), Ayd depqum petq e uxxel server-i kargavorumy։ Ete 503-y jamanakavor artaqin tsarayutyan xapanumic e, kareli e noric pordzel karch dadaric heto spasman jamanaky astichanabar mecacnelov ev hachax krknumneric xusaphelov
+
+Timeout linum e, erb artaqin tsarayutyuny sahmanvac jamanakum chi patasxanum, bitrix i timeout y verjum veradardzvum e vorpes 504 Gateway Timeout, isk read only harcumner@ karogh en unenal minchev ereq pordz (apps/server/src/services/bitrixClient.js:74-76,114-140) ayd depqum anvtang e krknel read-only harcumy
+
+Ameria i HTTP client i timeout-y 30 varkyan e (apps/server/src/services/ameriaClient.js:23-30), bayc ays pahin kodum Ameria-i timeout-y frontend-in hasnum e vorpes 500, voch te 504 
